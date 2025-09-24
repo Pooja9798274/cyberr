@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuardian AI - Secure Your Digital World</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --glow-color: #0ea5e9;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            background-image: radial-gradient(circle at 1% 1%, #334155, #0f172a 50%);
+            color: #e2e8f0;
+        }
+        html.dark body {
+            background-color: #020617;
+            background-image: radial-gradient(circle at 1% 1%, #1e293b, #020617 50%);
+            color: #e2e8f0;
+        }
+        html.light body {
+            background-color: #f1f5f9;
+            background-image: radial-gradient(circle at 1% 1%, #e2e8f0, #f1f5f9 50%);
+            color: #1e293b;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        html.light .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .glass-card.glowing:hover {
+            box-shadow: 0 0 30px rgba(14, 165, 233, 0.6), 0 0 15px rgba(14, 165, 233, 0.3);
+            transform: translateY(-5px) scale(1.02);
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--glow-color), transparent 60%);
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.1;
+        }
+        .shape1 { width: 150px; height: 150px; top: 10%; left: 15%; animation-duration: 12s; }
+        .shape2 { width: 200px; height: 200px; top: 60%; left: 80%; animation-duration: 18s; animation-delay: 2s; }
+        .shape3 { width: 100px; height: 100px; top: 75%; left: 10%; animation-duration: 10s; animation-delay: 4s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(45deg); }
+        }
+        .page-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            display: none;
+        }
+        .page-section.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        @keyframes flow {
+            to { stroke-dashoffset: -1000; }
+        }
+        .pipeline-flow {
+            stroke-dasharray: 20 10;
+            animation: flow 40s linear infinite;
+        }
+        @keyframes pulse-mic {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7); }
+            50% { box-shadow: 0 0 0 15px rgba(14, 165, 233, 0); }
+        }
+        .is-recording {
+            animation: pulse-mic 1.5s infinite;
+        }
+        .tooltip { position: relative; display: inline-block; border-bottom: 1px dotted; cursor: help; }
+        .tooltip .tooltip-text { visibility: hidden; width: 160px; background-color: #1e40af; color: #fff; text-align: center; border-radius: 6px; padding: 8px; position: absolute; z-index: 10; bottom: 125%; left: 50%; margin-left: -80px; opacity: 0; transition: opacity 0.3s; }
+        .tooltip .tooltip-text::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #1e40af transparent transparent transparent; }
+        .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+    </style>
+</head>
+<body class="transition-colors duration-500">
+
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <header class="sticky top-0 z-50 glass-card">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="nav-link text-2xl font-bold text-white dark:text-white light:text-slate-900">
+                Cyber<span class="text-sky-400">Guardian</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-700 dark:hover:bg-slate-700 light:hover:bg-slate-200 transition-colors">
+                    <ion-icon name="sunny-outline" class="text-2xl text-yellow-400 hidden" id="sun-icon"></ion-icon>
+                    <ion-icon name="moon-outline" class="text-2xl text-slate-300" id="moon-icon"></ion-icon>
+                </button>
+                <a href="#" class="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-5 py-2 rounded-lg transition-transform hover:scale-105 hidden sm:block">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 min-h-screen">
+
+        <section id="home" class="page-section text-center">
+            <div class="flex flex-col justify-center items-center py-20 min-h-[70vh]">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-slate-200 to-sky-400">
+                    Secure Your Digital World with AI-driven Fraud Detection
+                </h1>
+                <p class="max-w-3xl mx-auto text-lg text-slate-400 dark:text-slate-400 light:text-slate-600 mb-12">
+                    Our platform leverages advanced AI to analyze threats in real-time, providing unparalleled protection against phishing, scams, and fraudulent activities.
+                </p>
+
+                <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <a href="#risk-scoring" class="feature-card glass-card glowing rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                        <ion-icon name="speedometer-outline" class="text-5xl text-sky-400 mb-3"></ion-icon>
+                        <h3 class="text-xl font-semibold mb-2">Risk Scoring Dashboard</h3>
+                        <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 text-sm">Real-time fraud risk analysis.</p>
+                    </a>
+                    <a href="#explainable-alerts" class="feature-card glass-card glowing rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                        <ion-icon name="alert-circle-outline" class="text-5xl text-amber-400 mb-3"></ion-icon>
+                        <h3 class="text-xl font-semibold mb-2">Explainable Alerts</h3>
+                        <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 text-sm">Understand why threats are flagged.</p>
+                    </a>
+                    <a href="#language-support" class="feature-card glass-card glowing rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                        <ion-icon name="language-outline" class="text-5xl text-indigo-400 mb-3"></ion-icon>
+                        <h3 class="text-xl font-semibold mb-2">Regional Language Support</h3>
+                        <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 text-sm">Multilingual threat detection.</p>
+                    </a>
+                    <a href="#voice-phish" class="feature-card glass-card glowing rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                        <ion-icon name="mic-outline" class="text-5xl text-green-400 mb-3"></ion-icon>
+                        <h3 class="text-xl font-semibold mb-2">Voice-Phish</h3>
+                        <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 text-sm">AI-driven voice fraud detection.</p>
+                    </a>
+                    <a href="#event-pipeline" class="feature-card glass-card glowing rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                        <ion-icon name="git-branch-outline" class="text-5xl text-purple-400 mb-3"></ion-icon>
+                        <h3 class="text-xl font-semibold mb-2">Event-Driven Pipeline</h3>
+                        <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 text-sm">Visualize our real-time data flow.</p>
+                    </a>
+                    <a href="#incident-reports" class="feature-card glass-card glowing rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                        <ion-icon name="document-text-outline" class="text-5xl text-red-400 mb-3"></ion-icon>
+                        <h3 class="text-xl font-semibold mb-2">Incident Reports</h3>
+                        <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 text-sm">Download detailed PDF reports.</p>
+                    </a>
+                    <a href="#threat-repository" class="feature-card glass-card glowing rounded-2xl p-8 flex flex-col lg:flex-row lg:items-center gap-6 text-center lg:text-left lg:col-span-3">
+                        <ion-icon name="people-outline" class="text-5xl lg:text-6xl text-cyan-400 flex-shrink-0 mx-auto lg:mx-0"></ion-icon>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Crowdsourced Threat Repository</h3>
+                            <p class="text-slate-400 dark:text-slate-400 light:text-slate-600">Help improve our AI by submitting new and emerging threats found in the wild.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="risk-scoring" class="page-section py-10">
+            <a href="#home" class="back-home-btn text-sky-400 hover:text-sky-300 flex items-center mb-8 font-semibold">
+                <ion-icon name="arrow-back-outline" class="mr-2"></ion-icon> Back to Home
+            </a>
+            <div class="glass-card rounded-2xl shadow-xl p-8">
+                <div class="flex items-center space-x-4 mb-6">
+                    <ion-icon name="speedometer-outline" class="text-5xl text-sky-400"></ion-icon>
+                    <div>
+                        <h2 class="text-3xl font-bold">Real-time Risk Scoring</h2>
+                        <p class="text-slate-400 dark:text-slate-400 light:text-slate-600">Comprehensive fraud detection across all digital channels.</p>
+                    </div>
+                </div>
+                <hr class="my-8 border-slate-700">
+                <div class="flex flex-col md:flex-row items-center gap-8 py-8">
+                    <div class="flex flex-col items-center">
+                        <div id="risk-score-meter" class="text-7xl font-bold text-green-400 transition-colors duration-500">25</div>
+                        <p class="text-md text-slate-400">Current Risk Level</p>
+                    </div>
+                    <div class="w-full flex-1">
+                        <div class="mb-5">
+                            <div class="flex justify-between mb-1"><span class="text-base font-medium">SMS Score</span><span id="sms-score-text" class="text-sm font-medium">15%</span></div>
+                            <div class="w-full bg-slate-700 rounded-full h-3"><div id="sms-progress" class="bg-sky-500 h-3 rounded-full transition-all duration-500" style="width: 15%"></div></div>
+                        </div>
+                        <div class="mb-5">
+                            <div class="flex justify-between mb-1"><span class="text-base font-medium">Email Score</span><span id="email-score-text" class="text-sm font-medium">45%</span></div>
+                            <div class="w-full bg-slate-700 rounded-full h-3"><div id="email-progress" class="bg-amber-400 h-3 rounded-full transition-all duration-500" style="width: 45%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span class="text-base font-medium">Code Snippet Score</span><span id="code-score-text" class="text-sm font-medium">85%</span></div>
+                            <div class="w-full bg-slate-700 rounded-full h-3"><div id="code-progress" class="bg-red-500 h-3 rounded-full transition-all duration-500" style="width: 85%"></div></div>
+                        </div>
+                        <p class="text-sm mt-6 text-slate-500">Scores update dynamically, reflecting the aggregated risk from various detection models.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="explainable-alerts" class="page-section py-10">
+             <a href="#home" class="back-home-btn text-sky-400 hover:text-sky-300 flex items-center mb-8 font-semibold">
+                <ion-icon name="arrow-back-outline" class="mr-2"></ion-icon> Back to Home
+            </a>
+            <div class="glass-card rounded-2xl shadow-xl p-8">
+                <div class="flex items-center space-x-4 mb-6">
+                    <ion-icon name="alert-circle-outline" class="text-5xl text-amber-400"></ion-icon>
+                    <div>
+                        <h2 class="text-3xl font-bold">Explainable Alerts</h2>
+                        <p class="text-slate-400 dark:text-slate-400 light:text-slate-600">Get clear reasons for every detected threat.</p>
+                    </div>
+                </div>
+                <hr class="my-8 border-slate-700">
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700">
+                    <p class="font-mono text-lg leading-relaxed">
+                        ALERT: Suspicious login from <span class="bg-red-900/50 px-1 rounded tooltip text-red-300">198.51.100.1<span class="tooltip-text">Flagged: IP from a known malicious network.</span></span>. Please verify. Code sent to <span class="bg-yellow-900/50 px-1 rounded tooltip text-yellow-300">your.email+phish@domain.com<span class="tooltip-text">Flagged: Email uses a suspicious '+' alias.</span></span>. If not you, <span class="bg-blue-900/50 px-1 rounded tooltip text-blue-300">reset your password immediately.<span class="tooltip-text">Recommended Action: Secure account.</span></span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="language-support" class="page-section py-10">
+            <a href="#home" class="back-home-btn text-sky-400 hover:text-sky-300 flex items-center mb-8 font-semibold"><ion-icon name="arrow-back-outline" class="mr-2"></ion-icon> Back to Home</a>
+            <div class="glass-card rounded-2xl shadow-xl p-8">
+                <div class="flex items-center space-x-4 mb-6"><ion-icon name="language-outline" class="text-5xl text-indigo-400"></ion-icon><div><h2 class="text-3xl font-bold">Regional Language Support</h2><p class="text-slate-400 dark:text-slate-400 light:text-slate-600">Breaking language barriers in security.</p></div></div><hr class="my-8 border-slate-700"><div class="py-8"><p class="mb-4">Select a language to see alerts adapt dynamically:</p><select id="language-selector" class="w-full md:w-1/2 p-3 bg-slate-700 border border-slate-600 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="hinglish">Hinglish</option><option value="te">తెలుగు (Telugu)</option><option value="mr">मराठी (Marathi)</option></select><div id="language-alert-box" class="mt-8 p-6 bg-slate-800/50 rounded-lg border border-slate-700"><p class="font-mono text-lg text-amber-300">ALERT: Suspicious login detected.</p></div></div>
+            </div>
+        </section>
+        
+        <section id="voice-phish" class="page-section py-10">
+            <a href="#home" class="back-home-btn text-sky-400 hover:text-sky-300 flex items-center mb-8 font-semibold"><ion-icon name="arrow-back-outline" class="mr-2"></ion-icon> Back to Home</a>
+            <div class="glass-card rounded-2xl shadow-xl p-8 text-center">
+                <div class="flex flex-col items-center space-y-4 mb-6"><ion-icon name="mic-outline" class="text-5xl text-green-400"></ion-icon><div><h2 class="text-3xl font-bold">Voice-Phish</h2><p class="text-slate-400 dark:text-slate-400 light:text-slate-600">AI analyzing voice calls for phishing attempts.</p></div></div><hr class="my-8 border-slate-700"><div class="py-8"><p class="mb-6">Click the microphone to simulate a voice call analysis.</p><button id="mic-button" class="mx-auto w-24 h-24 bg-sky-500 rounded-full flex items-center justify-center text-white text-5xl hover:bg-sky-600 transition-all duration-300"><ion-icon name="mic-outline"></ion-icon></button><div id="voice-text-box" class="mt-10 mx-auto max-w-xl h-36 p-6 bg-slate-800/50 rounded-lg border border-slate-700 text-lg text-slate-400 text-left overflow-y-auto">[Click to start voice analysis simulation...]</div></div>
+            </div>
+        </section>
+
+        <section id="event-pipeline" class="page-section py-10">
+            <a href="#home" class="back-home-btn text-sky-400 hover:text-sky-300 flex items-center mb-8 font-semibold"><ion-icon name="arrow-back-outline" class="mr-2"></ion-icon> Back to Home</a>
+            <div class="glass-card rounded-2xl shadow-xl p-8 text-center">
+                <div class="flex flex-col items-center space-y-4 mb-6"><ion-icon name="git-branch-outline" class="text-5xl text-purple-400"></ion-icon><div><h2 class="text-3xl font-bold">Event-Driven Detection Pipeline</h2><p class="text-slate-400 dark:text-slate-400 light:text-slate-600">Visualize our real-time data flow.</p></div></div><hr class="my-8 border-slate-700"><div class="py-8 relative"><svg class="w-full h-auto min-h-[300px]" viewBox="0 0 900 350" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#38bdf8;"/><stop offset="100%" style="stop-color:#818cf8;"/></linearGradient><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="url(#line-gradient)"/></marker></defs><path class="pipeline-flow" d="M 100 60 C 300 60, 300 180, 500 180 S 700 300, 900 300" stroke="url(#line-gradient)" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/><g transform="translate(100,60)"><foreignObject x="-60" y="-50" width="120" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="glass-card p-4 rounded-xl flex flex-col items-center"><ion-icon name="server-outline" class="text-4xl text-sky-400 mb-1"></ion-icon><h4 class="font-semibold text-sm">Kafka</h4><p class="text-xs text-slate-400">Event Stream</p></div></foreignObject></g><g transform="translate(500,180)"><foreignObject x="-60" y="-50" width="120" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="glass-card p-4 rounded-xl flex flex-col items-center"><ion-icon name="analytics-outline" class="text-4xl text-indigo-400 mb-1"></ion-icon><h4 class="font-semibold text-sm">AI Backend</h4><p class="text-xs text-slate-400">Threat Analysis</p></div></foreignObject></g><g transform="translate(900,300)"><foreignObject x="-60" y="-50" width="120" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="glass-card p-4 rounded-xl flex flex-col items-center"><ion-icon name="notifications-outline" class="text-4xl text-red-400 mb-1"></ion-icon><h4 class="font-semibold text-sm">User Alerts</h4><p class="text-xs text-slate-400">Notification</p></div></foreignObject></g></svg></div>
+            </div>
+        </section>
+
+        <section id="incident-reports" class="page-section py-10">
+            <a href="#home" class="back-home-btn text-sky-400 hover:text-sky-300 flex items-center mb-8 font-semibold"><ion-icon name="arrow-back-outline" class="mr-2"></ion-icon> Back to Home</a>
+            <div class="glass-card rounded-2xl shadow-xl p-8 text-center">
+                <div class="flex flex-col items-center space-y-4 mb-6"><ion-icon name="document-text-outline" class="text-5xl text-red-400"></ion-icon><div><h2 class="text-3xl font-bold">Incident Reports</h2><p class="text-slate-400 dark:text-slate-400 light:text-slate-600">Download comprehensive PDF security reports.</p></div></div><hr class="my-8 border-slate-700"><div class="py-8"><p class="mb-6">Generate and preview a sample incident report.</p><button id="download-report-btn" class="bg-indigo-500 hover:bg-indigo-600 text-white font-semibold px-8 py-4 rounded-lg transition-transform hover:scale-105 flex items-center gap-3 mx-auto"><ion-icon name="download-outline" class="text-2xl"></ion-icon> Download Latest Report</button><div id="report-preview-box" class="mt-10 mx-auto max-w-xl h-64 p-6 bg-slate-800/50 rounded-lg border border-slate-700 text-sm text-left overflow-y-auto hidden"><h3 class="font-semibold text-lg text-white">Security Incident Summary - 24/09/2025</h3><p><strong>Total Alerts:</strong> 42</p><hr class="my-4 border-slate-700"><h4 class="font-semibold">Top Incidents:</h4><ul class="list-disc list-inside mt-2 space-y-1"><li>Phishing Email Campaign (Targeted)</li><li>Unauthorized Access Attempt</li></ul></div></div>
+            </div>
+        </section>
+
+        <section id="threat-repository" class="page-section py-10">
+            <a href="#home" class="back-home-btn text-sky-400 hover:text-sky-300 flex items-center mb-8 font-semibold"><ion-icon name="arrow-back-outline" class="mr-2"></ion-icon> Back to Home</a>
+            <div class="glass-card rounded-2xl shadow-xl p-8">
+                <div class="flex items-center space-x-4 mb-6"><ion-icon name="people-outline" class="text-5xl text-cyan-400"></ion-icon><div><h2 class="text-3xl font-bold">Crowdsourced Threat Repository</h2><p class="text-slate-400 dark:text-slate-400 light:text-slate-600">Join our community to submit and share the latest scams.</p></div></div><hr class="my-8 border-slate-700"><div class="grid grid-cols-1 lg:grid-cols-2 gap-10 py-8"><div><h3 class="text-2xl font-bold mb-4">Submit a New Threat</h3><p class="mb-6">Help us build a stronger defense by reporting suspicious messages.</p><form id="threat-form" class="space-y-4"><textarea id="threat-input" rows="6" class="w-full p-3 bg-slate-800/50 border border-slate-600 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none placeholder-slate-500" placeholder="Paste the suspicious message here..."></textarea><button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-semibold py-3 rounded-lg">Submit Anonymously</button></form></div><div><h3 class="text-2xl font-bold mb-4">Live Threat Feed</h3><div id="threat-grid" class="space-y-4 max-h-96 overflow-y-auto p-2"><div class="glass-card p-4 rounded-lg"><p class="text-sm font-mono text-slate-300">"Your account has been locked due to suspicious activity..."</p></div><div class="glass-card p-4 rounded-lg"><p class="text-sm font-mono text-slate-300">"Congratulations! You've won a new iPhone..."</p></div></div></div></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 dark:border-slate-800 light:border-slate-300 mt-12">
+        <div class="container mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <p class="text-slate-500 dark:text-slate-500 light:text-slate-600">&copy; 2025 CyberGuardian AI. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            const html = document.documentElement;
+
+            if (localStorage.getItem('theme') === 'light') {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                html.classList.toggle('light');
+                sunIcon.classList.toggle('hidden');
+                moonIcon.classList.toggle('hidden');
+                localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            });
+
+            const pages = document.querySelectorAll('.page-section');
+            const navLinks = document.querySelectorAll('.feature-card, .back-home-btn, .nav-link');
+
+            function renderPage(hash) {
+                pages.forEach(page => page.classList.remove('active'));
+
+                const activePage = document.querySelector(hash);
+                if (activePage) {
+                    activePage.classList.add('active');
+                    activePage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    document.querySelector('#home').classList.add('active');
+                }
+            }
+
+            const currentHash = window.location.hash || '#home';
+            renderPage(currentHash);
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        window.location.hash = href;
+                        renderPage(href);
+                    }
+                });
+            });
+
+            window.addEventListener('popstate', () => {
+                 renderPage(window.location.hash || '#home');
+            });
+
+            const riskScoreMeter = document.getElementById('risk-score-meter');
+            const smsProgress = document.getElementById('sms-progress');
+            const smsScoreText = document.getElementById('sms-score-text');
+            const emailProgress = document.getElementById('email-progress');
+            const emailScoreText = document.getElementById('email-score-text');
+            const codeProgress = document.getElementById('code-progress');
+            const codeScoreText = document.getElementById('code-score-text');
+            let riskScoreInterval;
+
+            function updateRiskScores() {
+                const scores = { sms: Math.floor(Math.random() * 100), email: Math.floor(Math.random() * 100), code: Math.floor(Math.random() * 100), };
+                const overallScore = Math.round((scores.sms + scores.email + scores.code) / 3);
+                if(!riskScoreMeter) return;
+                riskScoreMeter.textContent = overallScore;
+                if (overallScore > 75) riskScoreMeter.className = 'text-7xl font-bold text-red-500 transition-colors duration-500';
+                else if (overallScore > 40) riskScoreMeter.className = 'text-7xl font-bold text-amber-400 transition-colors duration-500';
+                else riskScoreMeter.className = 'text-7xl font-bold text-green-400 transition-colors duration-500';
+                smsProgress.style.width = `${scores.sms}%`;
+                smsScoreText.textContent = `${scores.sms}%`;
+                emailProgress.style.width = `${scores.email}%`;
+                emailScoreText.textContent = `${scores.email}%`;
+                codeProgress.style.width = `${scores.code}%`;
+                codeScoreText.textContent = `${scores.code}%`;
+            }
+
+            function observeRiskPage(hash) {
+                if (hash === '#risk-scoring') {
+                    if (!riskScoreInterval) { updateRiskScores(); riskScoreInterval = setInterval(updateRiskScores, 3000); }
+                } else { clearInterval(riskScoreInterval); riskScoreInterval = null; }
+            }
+            window.addEventListener('hashchange', () => observeRiskPage(window.location.hash));
+            observeRiskPage(window.location.hash);
+
+            const langSelector = document.getElementById('language-selector');
+            const langAlertBox = document.getElementById('language-alert-box')?.querySelector('p');
+            const translations = { en: "ALERT: Suspicious login detected.", hi: "चेतावनी: संदिग्ध लॉगिन का पता चला।", hinglish: "ALERT: Ek suspicious login detect hua hai.", te: "అలర్ట్: అనుమానాస్పద లాగిన్ గుర్తించబడింది.", mr: "अलर्ट: संशयास्पद लॉगिन आढळले.", };
+            if (langSelector) { langSelector.addEventListener('change', (e) => { if(langAlertBox) langAlertBox.textContent = translations[e.target.value] || translations['en']; }); }
+
+            const micButton = document.getElementById('mic-button');
+            const voiceTextBox = document.getElementById('voice-text-box');
+            if (micButton) { micButton.addEventListener('click', () => { if (micButton.classList.contains('is-recording') || !voiceTextBox) return; micButton.classList.add('is-recording'); micButton.innerHTML = `<ion-icon name="pulse-outline"></ion-icon>`; voiceTextBox.textContent = 'Analyzing audio stream...'; setTimeout(() => { micButton.classList.remove('is-recording'); micButton.innerHTML = `<ion-icon name="mic-outline"></ion-icon>`; voiceTextBox.innerHTML = `"...your social security number has been compromised." <span class="text-red-400 font-bold">[SCAM DETECTED]</span>`; }, 3000); }); }
+
+            const downloadReportBtn = document.getElementById('download-report-btn');
+            const reportPreviewBox = document.getElementById('report-preview-box');
+            if (downloadReportBtn) { downloadReportBtn.addEventListener('click', () => { if(reportPreviewBox) reportPreviewBox.classList.remove('hidden'); }); }
+
+            const threatForm = document.getElementById('threat-form');
+            const threatInput = document.getElementById('threat-input');
+            const threatGrid = document.getElementById('threat-grid');
+            if (threatForm) { threatForm.addEventListener('submit', (e) => { e.preventDefault(); const message = threatInput.value.trim(); if (message && threatGrid) { const newThreat = document.createElement('div'); newThreat.className = 'glass-card p-4 rounded-lg'; newThreat.innerHTML = `<p class="text-sm font-mono text-slate-300">${message}</p>`; threatGrid.prepend(newThreat); threatInput.value = ''; } }); }
+        });
+    </script>
+
+</body>
+</html>
